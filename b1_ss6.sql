@@ -1,14 +1,39 @@
-CREATE DATABASE ss06_b1;
-USE ss06_b1;
+CREATE DATABASE b1_ss7;
+USE b1_ss7;
+CREATE TABLE Instructors (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    full_name VARCHAR(100) NOT NULL
+);
 
-SELECT title, price
+CREATE TABLE Courses (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(255) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    instructor_id INT,
+    FOREIGN KEY (instructor_id) REFERENCES Instructors(id)
+);
+
+INSERT INTO Instructors (id, full_name) VALUES 
+(1, 'Nguyen Van B'),
+(2, 'Le Thi C'),
+(3, 'Nguyen Minh Anh'),
+(4, 'Phan Hoang Bach'),
+(5, 'Tran Van A');
+
+INSERT INTO Courses (title, price, instructor_id) VALUES 
+('ReactJS Cơ bản', 1500000, 1),
+('NodeJS Thực chiến', 2000000, 2),
+('Cấu trúc dữ liệu', 1200000, 1),
+('Lập trình C++ căn bản', 1200000, 5),
+('C++ Nâng cao', 1800000, 3);
+
+INSERT INTO Courses (title, price, instructor_id)
+VALUES ('Java Spring Boot', 1800000, 5);
+
+SELECT *
 FROM Courses
-WHERE price = (SELECT price FROM Courses WHERE instructor_id = 5);
-
--- Bản chất: Toán tử = chỉ có thể so sánh 1-1 (một giá trị với một giá trị duy nhất).
--- Vì sao lỗi: Khi ông A có nhiều khóa học, Subquery trả về một danh sách gồm nhiều mức giá. Bạn không thể dùng dấu = để so sánh một giá trị với một danh sách, hệ thống không hiểu được nên sẽ báo lỗi "Subquery returns more than 1 row" (Truy vấn trả về nhiều hơn 1 dòng).
-
--- Cách sửa
-SELECT title, price
-FROM Courses
-WHERE price IN (SELECT price FROM Courses WHERE instructor_id = 5);
+WHERE price IN (
+    SELECT price
+    FROM Courses
+    WHERE instructor_id = 5
+);
